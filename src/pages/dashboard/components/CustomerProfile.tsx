@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
 import Card from "../../../components/Card";
-import type { CustomerData } from "./CustomerDirectory";
 import {
   ArrowLeft,
   PlusCircle,
@@ -12,6 +11,7 @@ import {
   Star,
 } from "lucide-react";
 import api from "../../../config/api";
+import type { CustomerData } from "../../../types/customer.ts";
 
 interface CustomerProfileProps {
   customer: CustomerData;

@@ -1,80 +1,42 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { useAuth } from './context/AuthContext';
-import PortalSelect from './pages/PortalSelect';
-import BusinessLogin from './pages/auth/BusinessLogin';
-import BusinessRegister from './pages/auth/BusinessRegister';
-import CustomerLogin from './pages/auth/CustomerLogin';
-import CustomerRegister from './pages/auth/CustomerRegister';
-import BusinessDashboard from './pages/dashboard/BusinessDashboard';
-import CustomerDashboard from './pages/dashboard/CustomerDashboard';
+import React from "react";
 
-// Route guard for authenticated users (protected routes)
-const ProtectedRoute: React.FC<{
-  children: React.ReactNode;
-  allowedRole: 'BUSINESS_OWNER' | 'CUSTOMER';
-  redirectTo: string;
-}> = ({ children, allowedRole, redirectTo }) => {
-  const { user, loading } = useAuth();
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 
-  if (loading) {
-    return (
-      <div className="min-h-screen w-full bg-surface-container-low flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+import { ROUTES } from "./constants/routes";
 
-  if (!user) {
-    return <Navigate to={redirectTo} replace />;
-  }
+import GuestRoute from "./components/auth/GuestRoute";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 
-  if (user.role !== allowedRole) {
-    const correctRedirect = user.role === 'CUSTOMER' ? '/dashboard/customer' : '/dashboard/business';
-    return <Navigate to={correctRedirect} replace />;
-  }
+import PortalSelect from "./pages/PortalSelect";
 
-  return <>{children}</>;
-};
+import BusinessLogin from "./pages/auth/BusinessLogin";
+import BusinessRegister from "./pages/auth/BusinessRegister";
 
-// Route guard for unauthenticated users (auth screens)
-const GuestRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { user, loading } = useAuth();
+import CustomerLogin from "./pages/auth/CustomerLogin";
+import CustomerRegister from "./pages/auth/CustomerRegister";
 
-  if (loading) {
-    return (
-      <div className="min-h-screen w-full bg-surface-container-low flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
+import BusinessDashboard from "./pages/dashboard/BusinessDashboard";
+import CustomerDashboard from "./pages/dashboard/CustomerDashboard";
 
-  if (user) {
-    const correctRedirect = user.role === 'CUSTOMER' ? '/dashboard/customer' : '/dashboard/business';
-    return <Navigate to={correctRedirect} replace />;
-  }
-
-  return <>{children}</>;
-};
-
-export const App: React.FC = () => {
+const App: React.FC = () => {
   return (
-    <Router>
+    <BrowserRouter>
       <Routes>
-        {/* Landing Portal Selector */}
-        <Route path="/" element={<PortalSelect />} />
+        <Route path={ROUTES.HOME} element={<PortalSelect />} />
 
         {/* Business Authentication */}
+
         <Route
-          path="/login/business"
+          path={ROUTES.BUSINESS.LOGIN}
           element={
             <GuestRoute>
               <BusinessLogin />
             </GuestRoute>
           }
         />
+
         <Route
-          path="/register/business"
+          path={ROUTES.BUSINESS.REGISTER}
           element={
             <GuestRoute>
               <BusinessRegister />
@@ -83,16 +45,18 @@ export const App: React.FC = () => {
         />
 
         {/* Customer Authentication */}
+
         <Route
-          path="/login/customer"
+          path={ROUTES.CUSTOMER.LOGIN}
           element={
             <GuestRoute>
               <CustomerLogin />
             </GuestRoute>
           }
         />
+
         <Route
-          path="/register/customer"
+          path={ROUTES.CUSTOMER.REGISTER}
           element={
             <GuestRoute>
               <CustomerRegister />
@@ -100,28 +64,33 @@ export const App: React.FC = () => {
           }
         />
 
-        {/* Dashboards */}
+        {/* Business Dashboard */}
+
         <Route
-          path="/dashboard/business"
+          path={ROUTES.BUSINESS.DASHBOARD}
           element={
-            <ProtectedRoute allowedRole="BUSINESS_OWNER" redirectTo="/login/business">
+            <ProtectedRoute allowedRole="BUSINESS_OWNER">
               <BusinessDashboard />
             </ProtectedRoute>
           }
         />
+
+        {/* Customer Dashboard */}
+
         <Route
-          path="/dashboard/customer"
+          path={ROUTES.CUSTOMER.DASHBOARD}
           element={
-            <ProtectedRoute allowedRole="CUSTOMER" redirectTo="/login/customer">
+            <ProtectedRoute allowedRole="CUSTOMER">
               <CustomerDashboard />
             </ProtectedRoute>
           }
         />
 
         {/* Fallback */}
-        <Route path="*" element={<Navigate to="/" replace />} />
+
+        <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />
       </Routes>
-    </Router>
+    </BrowserRouter>
   );
 };
 

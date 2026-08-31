@@ -1,14 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import Card from '../../../components/Card';
-import Button from '../../../components/Button';
-import Input from '../../../components/Input';
-import { ArrowLeft, Check, Coffee, Gift, Tag } from 'lucide-react';
-import type { CampaignData } from './CampaignList';
-
+import React, { useState, useEffect } from "react";
+import Card from "../../../components/Card";
+import Button from "../../../components/Button";
+import Input from "../../../components/Input";
+import { ArrowLeft, Check, Coffee, Gift, Tag } from "lucide-react";
+import type { CampaignData } from "../../../types/campaign.ts";
 interface CampaignFormProps {
   isEdit: boolean;
-  initialData: Omit<CampaignData, 'id'>;
-  onSave: (data: Omit<CampaignData, 'id'>) => void;
+  initialData: Omit<CampaignData, "id">;
+  onSave: (data: Omit<CampaignData, "id">) => void;
   onCancel: () => void;
 }
 
@@ -18,7 +17,9 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
   onSave,
   onCancel,
 }) => {
-  const [formData, setFormData] = useState<Omit<CampaignData, 'id'>>({ ...initialData });
+  const [formData, setFormData] = useState<Omit<CampaignData, "id">>({
+    ...initialData,
+  });
 
   useEffect(() => {
     setFormData({ ...initialData });
@@ -27,10 +28,18 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
   // Helper to determine icon in the Live Preview
   const getPreviewIcon = (name: string) => {
     const lower = name.toLowerCase();
-    if (lower.includes('coffee') || lower.includes('latte') || lower.includes('drink')) {
+    if (
+      lower.includes("coffee") ||
+      lower.includes("latte") ||
+      lower.includes("drink")
+    ) {
       return <Coffee className="w-6 h-6 text-primary" />;
     }
-    if (lower.includes('birthday') || lower.includes('cake') || lower.includes('treat')) {
+    if (
+      lower.includes("birthday") ||
+      lower.includes("cake") ||
+      lower.includes("treat")
+    ) {
       return <Gift className="w-6 h-6 text-primary" />;
     }
     return <Tag className="w-6 h-6 text-primary" />;
@@ -41,10 +50,10 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
   const stampsEarned = Math.min(7, stampsTarget - 1);
   const progressPercent = Math.round((stampsEarned / stampsTarget) * 100);
 
-  const handleSave = (status: 'Active' | 'Draft') => {
+  const handleSave = (status: "Active" | "Draft") => {
     onSave({
       ...formData,
-      status: status
+      status: status,
     });
   };
 
@@ -62,7 +71,7 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
       </div>
 
       <h2 className="text-headline-lg font-bold text-primary tracking-tight">
-        {isEdit ? 'Edit Reward' : 'Create Reward'}
+        {isEdit ? "Edit Reward" : "Create Reward"}
       </h2>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -70,14 +79,18 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         <div className="lg:col-span-2 space-y-6">
           {/* Card 1: Basic Information */}
           <Card className="p-6 border border-outline-variant text-left space-y-5">
-            <h3 className="text-headline-md font-bold text-primary">Basic Information</h3>
-            
+            <h3 className="text-headline-md font-bold text-primary">
+              Basic Information
+            </h3>
+
             <div className="space-y-4">
               <Input
                 label="Reward Name"
                 placeholder="e.g. Free Latte"
                 value={formData.name}
-                onChange={(e) => setFormData(prev => ({ ...prev, name: e.target.value }))}
+                onChange={(e) =>
+                  setFormData((prev) => ({ ...prev, name: e.target.value }))
+                }
                 required
               />
 
@@ -88,7 +101,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   </label>
                   <select
                     value={formData.rewardType}
-                    onChange={(e) => setFormData(prev => ({ ...prev, rewardType: e.target.value }))}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        rewardType: e.target.value,
+                      }))
+                    }
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1"
                   >
                     <option value="Visit-based">Visit-based</option>
@@ -102,7 +120,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   </label>
                   <select
                     value={formData.targetStamps}
-                    onChange={(e) => setFormData(prev => ({ ...prev, targetStamps: parseInt(e.target.value) }))}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        targetStamps: parseInt(e.target.value),
+                      }))
+                    }
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1"
                   >
                     <option value={6}>6 visits</option>
@@ -121,7 +144,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   placeholder="Earn a free latte of your choice after 10 visits."
                   rows={3}
                   value={formData.description}
-                  onChange={(e) => setFormData(prev => ({ ...prev, description: e.target.value }))}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      description: e.target.value,
+                    }))
+                  }
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1"
                   required
                 />
@@ -131,15 +159,22 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
 
           {/* Card 2: Value & Limitations */}
           <Card className="p-6 border border-outline-variant text-left space-y-5">
-            <h3 className="text-headline-md font-bold text-primary">Value & Limitations</h3>
-            
+            <h3 className="text-headline-md font-bold text-primary">
+              Value & Limitations
+            </h3>
+
             <div className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <Input
                   label="Estimated Value ($)"
                   placeholder="e.g. 4.50"
-                  value={formData.estimatedValue || ''}
-                  onChange={(e) => setFormData(prev => ({ ...prev, estimatedValue: e.target.value }))}
+                  value={formData.estimatedValue || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      estimatedValue: e.target.value,
+                    }))
+                  }
                 />
 
                 <div>
@@ -148,7 +183,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                   </label>
                   <select
                     value={formData.validityDays}
-                    onChange={(e) => setFormData(prev => ({ ...prev, validityDays: parseInt(e.target.value) }))}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        validityDays: parseInt(e.target.value),
+                      }))
+                    }
                     className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1"
                   >
                     <option value={0}>No Expiry</option>
@@ -166,8 +206,10 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
                 <textarea
                   placeholder="Valid for any medium hot or iced latte. Extras charged separately."
                   rows={3}
-                  value={formData.terms || ''}
-                  onChange={(e) => setFormData(prev => ({ ...prev, terms: e.target.value }))}
+                  value={formData.terms || ""}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, terms: e.target.value }))
+                  }
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface focus:outline-none focus:border-primary focus:ring-1"
                 />
               </div>
@@ -176,29 +218,29 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
 
           {/* Form Action Buttons */}
           <div className="flex items-center justify-between pt-4 border-t border-outline-variant">
-            <button 
-              type="button" 
+            <button
+              type="button"
               onClick={onCancel}
               className="text-label-md font-bold text-secondary hover:text-primary transition-colors"
             >
               Cancel
             </button>
             <div className="flex items-center gap-3">
-              <Button 
-                type="button" 
-                variant="secondary" 
+              <Button
+                type="button"
+                variant="secondary"
                 className="w-auto px-6 bg-surface-container-lowest border border-outline-variant"
-                onClick={() => handleSave('Draft')}
+                onClick={() => handleSave("Draft")}
               >
                 Save as Draft
               </Button>
-              <Button 
-                type="button" 
-                variant="primary" 
+              <Button
+                type="button"
+                variant="primary"
                 className="w-auto px-6 bg-[#000000] text-white hover:bg-black/90"
-                onClick={() => handleSave('Active')}
+                onClick={() => handleSave("Active")}
               >
-                {isEdit ? 'Save Changes' : '+ Create Reward'}
+                {isEdit ? "Save Changes" : "+ Create Reward"}
               </Button>
             </div>
           </div>
@@ -207,7 +249,9 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
         {/* Right Live Preview Column (Span 1) */}
         <div className="lg:col-span-1 space-y-4">
           <div className="flex justify-between items-center px-1">
-            <h3 className="text-headline-md font-bold text-primary">Live Preview</h3>
+            <h3 className="text-headline-md font-bold text-primary">
+              Live Preview
+            </h3>
             <span className="text-[10px] uppercase font-bold tracking-wider text-secondary bg-surface-container px-2.5 py-1 rounded-md">
               Customer View
             </span>
@@ -222,10 +266,10 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
 
             {/* Campaign Name */}
             <h4 className="text-headline-md font-bold text-[#0f172a] text-center mb-1">
-              {formData.name || 'Reward Name'}
+              {formData.name || "Reward Name"}
             </h4>
             <p className="text-label-sm text-secondary font-semibold text-center mb-6">
-              {formData.rewardType === 'Visit-based' 
+              {formData.rewardType === "Visit-based"
                 ? `Visit ${stampsTarget} times to unlock`
                 : `Accumulate ${stampsTarget} points to unlock`}
             </p>
@@ -234,10 +278,12 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
             <div className="w-full space-y-2 mb-6">
               <div className="flex justify-between items-center text-[10px] font-bold tracking-wider">
                 <span className="text-secondary">PROGRESS</span>
-                <span className="text-[#0f172a]">{stampsEarned} / {stampsTarget}</span>
+                <span className="text-[#0f172a]">
+                  {stampsEarned} / {stampsTarget}
+                </span>
               </div>
               <div className="w-full h-2 bg-surface-container rounded-full overflow-hidden border border-outline-variant/35">
-                <div 
+                <div
                   className="h-full bg-primary rounded-full transition-all duration-300"
                   style={{ width: `${progressPercent}%` }}
                 />
@@ -249,15 +295,23 @@ export const CampaignForm: React.FC<CampaignFormProps> = ({
               <div className="grid grid-cols-5 gap-3.5 justify-items-center">
                 {/* Checked earned stamps */}
                 {Array.from({ length: stampsEarned }).map((_, idx) => (
-                  <div key={`earned-${idx}`} className="w-9 h-9 rounded-full bg-[#000000] text-white flex items-center justify-center shadow-inner">
+                  <div
+                    key={`earned-${idx}`}
+                    className="w-9 h-9 rounded-full bg-[#000000] text-white flex items-center justify-center shadow-inner"
+                  >
                     <Check className="w-3.5 h-3.5 stroke-[3px]" />
                   </div>
                 ))}
 
                 {/* Remaining unearned slots */}
-                {Array.from({ length: stampsTarget - stampsEarned - 1 }).map((_, idx) => (
-                  <div key={`empty-${idx}`} className="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center" />
-                ))}
+                {Array.from({ length: stampsTarget - stampsEarned - 1 }).map(
+                  (_, idx) => (
+                    <div
+                      key={`empty-${idx}`}
+                      className="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center"
+                    />
+                  ),
+                )}
 
                 {/* Target slot */}
                 <div className="w-9 h-9 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-label-sm font-bold text-secondary">

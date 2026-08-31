@@ -1,35 +1,15 @@
-import React, { useState } from 'react';
-import Card from '../../../components/Card';
-import { Search, Filter, ChevronRight, Download, UserPlus, X } from 'lucide-react';
-import api from '../../../config/api';
-
-export interface CustomerData {
-  id: string;
-  name: string;
-  phone: string;
-  email: string;
-  avatar: string;
-  vip: boolean;
-  totalVisits: number;
-  points: number;
-  rewardsEarned: number;
-  lastVisit: string;
-  lastVisitRaw: string;
-  joined: string;
-  status: 'Active' | 'Inactive';
-  history: Array<{
-    id: string;
-    activity: string;
-    details: string;
-    time: string;
-    points: string;
-  }>;
-  transactions: Array<{
-    id: string;
-    time: string;
-    amount: string;
-  }>;
-}
+import React, { useState } from "react";
+import Card from "../../../components/Card";
+import {
+  Search,
+  Filter,
+  ChevronRight,
+  Download,
+  UserPlus,
+  X,
+} from "lucide-react";
+import api from "../../../config/api";
+import type { CustomerData } from "../../../types/customer.ts";
 
 interface CustomerDirectoryProps {
   customers: CustomerData[];
@@ -48,9 +28,9 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
 }) => {
   const [showEnrollModal, setShowEnrollModal] = useState(false);
   const [enrollForm, setEnrollForm] = useState({
-    fullName: '',
-    phone: '',
-    email: '',
+    fullName: "",
+    phone: "",
+    email: "",
     vipStatus: false,
   });
   const [submitting, setSubmitting] = useState(false);
@@ -59,25 +39,25 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
     (c) =>
       c.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       c.phone.includes(searchQuery) ||
-      c.email.toLowerCase().includes(searchQuery.toLowerCase())
+      c.email.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const handleEnrollSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!enrollForm.fullName || !enrollForm.phone) {
-      alert('Customer Name and Phone number are required.');
+      alert("Customer Name and Phone number are required.");
       return;
     }
 
     try {
       setSubmitting(true);
-      await api.post('/customers/enroll', enrollForm);
-      alert('Customer enrolled successfully!');
+      await api.post("/customers/enroll", enrollForm);
+      alert("Customer enrolled successfully!");
       setShowEnrollModal(false);
-      setEnrollForm({ fullName: '', phone: '', email: '', vipStatus: false });
+      setEnrollForm({ fullName: "", phone: "", email: "", vipStatus: false });
       if (onRefresh) onRefresh();
     } catch (err: any) {
-      alert(err.response?.data?.message || 'Failed to enroll customer');
+      alert(err.response?.data?.message || "Failed to enroll customer");
     } finally {
       setSubmitting(false);
     }
@@ -88,8 +68,12 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
       {/* Page Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-headline-lg font-bold text-primary tracking-tight">Customers</h1>
-          <p className="text-body-md text-secondary mt-1">Manage and understand your loyal store customers.</p>
+          <h1 className="text-headline-lg font-bold text-primary tracking-tight">
+            Customers
+          </h1>
+          <p className="text-body-md text-secondary mt-1">
+            Manage and understand your loyal store customers.
+          </p>
         </div>
         <button
           onClick={() => setShowEnrollModal(true)}
@@ -103,23 +87,33 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
       {/* Summary Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="p-6">
-          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">Enrolled Customers</h3>
-          <div className="text-headline-lg font-bold text-primary">{customers.length}</div>
-        </Card>
-        <Card className="p-6">
-          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">Active Customers</h3>
+          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">
+            Enrolled Customers
+          </h3>
           <div className="text-headline-lg font-bold text-primary">
-            {customers.filter((c) => c.status === 'Active').length}
+            {customers.length}
           </div>
         </Card>
         <Card className="p-6">
-          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">VIP Members</h3>
+          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">
+            Active Customers
+          </h3>
+          <div className="text-headline-lg font-bold text-primary">
+            {customers.filter((c) => c.status === "Active").length}
+          </div>
+        </Card>
+        <Card className="p-6">
+          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">
+            VIP Members
+          </h3>
           <div className="text-headline-lg font-bold text-primary">
             {customers.filter((c) => c.vip).length}
           </div>
         </Card>
         <Card className="p-6">
-          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">Total Visits Logged</h3>
+          <h3 className="text-label-sm font-semibold text-secondary uppercase tracking-wider mb-2">
+            Total Visits Logged
+          </h3>
           <div className="text-headline-lg font-bold text-primary">
             {customers.reduce((acc, c) => acc + c.totalVisits, 0)}
           </div>
@@ -146,8 +140,8 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
             <Filter className="w-4 h-4 text-secondary" />
             Filter
           </button>
-          <button 
-            onClick={() => alert('Exporting customer directory to CSV...')}
+          <button
+            onClick={() => alert("Exporting customer directory to CSV...")}
             className="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg text-label-md font-semibold hover:bg-primary/95 transition-colors shadow-sm ml-auto sm:ml-0"
           >
             <Download className="w-4 h-4" />
@@ -162,26 +156,43 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-outline-variant bg-surface-container-lowest">
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Customer</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Visits</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Points</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Stamps</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Last Visit</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">Status</th>
-                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider text-right">Actions</th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Customer
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Visits
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Points
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Stamps
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Last Visit
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider">
+                  Status
+                </th>
+                <th className="px-6 py-4 text-label-sm font-bold text-secondary uppercase tracking-wider text-right">
+                  Actions
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant/30 text-body-md">
               {filteredCustomers.map((customer) => (
-                <tr 
-                  key={customer.id} 
+                <tr
+                  key={customer.id}
                   onClick={() => onSelectCustomer(customer.id)}
                   className="hover:bg-surface-container-low/50 transition-colors group cursor-pointer"
                 >
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-bold overflow-hidden border border-outline-variant shrink-0">
-                        {customer.name.split(' ').map(n => n[0]).join('')}
+                        {customer.name
+                          .split(" ")
+                          .map((n) => n[0])
+                          .join("")}
                       </div>
                       <div>
                         <div className="text-primary font-semibold flex items-center gap-1.5">
@@ -192,25 +203,40 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                             </span>
                           )}
                         </div>
-                        <div className="text-label-sm text-secondary font-medium">{customer.phone}</div>
+                        <div className="text-label-sm text-secondary font-medium">
+                          {customer.phone}
+                        </div>
                       </div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-primary font-medium">{customer.totalVisits}</td>
-                  <td className="px-6 py-4 text-primary font-bold">{customer.points}</td>
-                  <td className="px-6 py-4 text-primary font-medium">{customer.rewardsEarned}</td>
-                  <td className="px-6 py-4 text-secondary font-medium">{customer.lastVisit}</td>
+                  <td className="px-6 py-4 text-primary font-medium">
+                    {customer.totalVisits}
+                  </td>
+                  <td className="px-6 py-4 text-primary font-bold">
+                    {customer.points}
+                  </td>
+                  <td className="px-6 py-4 text-primary font-medium">
+                    {customer.rewardsEarned}
+                  </td>
+                  <td className="px-6 py-4 text-secondary font-medium">
+                    {customer.lastVisit}
+                  </td>
                   <td className="px-6 py-4">
-                    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
-                      customer.status === 'Active'
-                        ? 'bg-[#ecfdf5] text-[#065f46] border-[#a7f3d0]'
-                        : 'bg-surface-container-high text-on-surface-variant border-outline-variant'
-                    }`}>
+                    <span
+                      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border ${
+                        customer.status === "Active"
+                          ? "bg-[#ecfdf5] text-[#065f46] border-[#a7f3d0]"
+                          : "bg-surface-container-high text-on-surface-variant border-outline-variant"
+                      }`}
+                    >
                       {customer.status}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
-                    <button 
+                  <td
+                    className="px-6 py-4 text-right"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <button
                       onClick={() => onSelectCustomer(customer.id)}
                       className="text-secondary hover:text-primary p-1.5 rounded-full hover:bg-surface-container-high transition-colors"
                     >
@@ -221,7 +247,10 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
               ))}
               {filteredCustomers.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="px-6 py-8 text-center text-secondary font-medium">
+                  <td
+                    colSpan={7}
+                    className="px-6 py-8 text-center text-secondary font-medium"
+                  >
                     No enrolled customers found matching your search.
                   </td>
                 </tr>
@@ -233,7 +262,11 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
         {/* Footer */}
         <div className="px-6 py-4 border-t border-outline-variant bg-surface-container-lowest flex items-center justify-between">
           <div className="text-label-sm text-secondary font-semibold">
-            Showing <span className="font-bold text-primary">{filteredCustomers.length}</span> customer(s)
+            Showing{" "}
+            <span className="font-bold text-primary">
+              {filteredCustomers.length}
+            </span>{" "}
+            customer(s)
           </div>
         </div>
       </div>
@@ -264,7 +297,9 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                   required
                   placeholder="e.g. Rahul Sharma"
                   value={enrollForm.fullName}
-                  onChange={(e) => setEnrollForm({ ...enrollForm, fullName: e.target.value })}
+                  onChange={(e) =>
+                    setEnrollForm({ ...enrollForm, fullName: e.target.value })
+                  }
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-body-md text-primary focus:outline-none focus:border-primary"
                 />
               </div>
@@ -278,7 +313,9 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                   required
                   placeholder="e.g. 9876543210"
                   value={enrollForm.phone}
-                  onChange={(e) => setEnrollForm({ ...enrollForm, phone: e.target.value })}
+                  onChange={(e) =>
+                    setEnrollForm({ ...enrollForm, phone: e.target.value })
+                  }
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-body-md text-primary focus:outline-none focus:border-primary"
                 />
               </div>
@@ -291,7 +328,9 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                   type="email"
                   placeholder="e.g. rahul@example.com"
                   value={enrollForm.email}
-                  onChange={(e) => setEnrollForm({ ...enrollForm, email: e.target.value })}
+                  onChange={(e) =>
+                    setEnrollForm({ ...enrollForm, email: e.target.value })
+                  }
                   className="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-4 py-2.5 text-body-md text-primary focus:outline-none focus:border-primary"
                 />
               </div>
@@ -301,10 +340,18 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                   type="checkbox"
                   id="vipCheckbox"
                   checked={enrollForm.vipStatus}
-                  onChange={(e) => setEnrollForm({ ...enrollForm, vipStatus: e.target.checked })}
+                  onChange={(e) =>
+                    setEnrollForm({
+                      ...enrollForm,
+                      vipStatus: e.target.checked,
+                    })
+                  }
                   className="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary"
                 />
-                <label htmlFor="vipCheckbox" className="text-label-md font-semibold text-primary cursor-pointer">
+                <label
+                  htmlFor="vipCheckbox"
+                  className="text-label-md font-semibold text-primary cursor-pointer"
+                >
                   Mark as VIP Member
                 </label>
               </div>
@@ -322,7 +369,7 @@ export const CustomerDirectory: React.FC<CustomerDirectoryProps> = ({
                   disabled={submitting}
                   className="px-4 py-2 bg-primary text-white rounded-lg text-label-md font-semibold hover:bg-primary/95 transition-colors"
                 >
-                  {submitting ? 'Enrolling...' : 'Enroll Customer'}
+                  {submitting ? "Enrolling..." : "Enroll Customer"}
                 </button>
               </div>
             </form>

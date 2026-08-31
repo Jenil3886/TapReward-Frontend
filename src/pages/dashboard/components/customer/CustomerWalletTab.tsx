@@ -1,20 +1,6 @@
-import React from 'react';
-import { Coffee, Info, QrCode } from 'lucide-react';
-
-export interface CustomerCardData {
-  id: string;
-  shopName: string;
-  category: string;
-  logo: string;
-  type: 'stamps' | 'points';
-  visitsCount?: number;
-  targetVisits?: number;
-  rewardText?: string;
-  expiryDate?: string;
-  points?: number;
-  targetPoints?: number;
-}
-
+import React from "react";
+import { Coffee, Info, QrCode } from "lucide-react";
+import type { CustomerCardData } from "../../../../types/customer.ts";
 interface CustomerWalletTabProps {
   user: any;
   loyaltyCards: CustomerCardData[];
@@ -33,15 +19,17 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
       {/* Header Profile Greeting */}
       <header className="pt-8 pb-6 text-left">
         <h1 className="text-headline-md font-bold text-primary">
-          Hello, {user?.fullName?.split(' ')[0] || 'Jenil'}!
+          Hello, {user?.fullName?.split(" ")[0] || "Jenil"}!
         </h1>
-        <p className="text-body-md text-secondary mt-1 font-inter">Ready for your next reward?</p>
+        <p className="text-body-md text-secondary mt-1 font-inter">
+          Ready for your next reward?
+        </p>
       </header>
 
       {/* Cards List container */}
       <div className="space-y-6">
         {loyaltyCards.map((card) => {
-          if (card.type === 'stamps') {
+          if (card.type === "stamps") {
             const current = card.visitsCount || 0;
             const target = card.targetVisits || 5;
             const remaining = Math.max(0, target - current);
@@ -55,13 +43,19 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
                 <div className="flex justify-between items-start mb-6">
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant shrink-0">
-                      <img className="w-full h-full object-cover" alt={card.shopName} src={card.logo} />
+                      <img
+                        className="w-full h-full object-cover"
+                        alt={card.shopName}
+                        src={card.logo}
+                      />
                     </div>
                     <div>
                       <h2 className="text-label-md font-bold text-primary group-hover:text-primary-fixed-dim transition-colors">
                         {card.shopName}
                       </h2>
-                      <p className="text-label-sm text-secondary uppercase tracking-wider mt-0.5">{card.category}</p>
+                      <p className="text-label-sm text-secondary uppercase tracking-wider mt-0.5">
+                        {card.category}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -71,18 +65,26 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
                   <div className="flex gap-2">
                     {/* Filled stamps */}
                     {Array.from({ length: current }).map((_, idx) => (
-                      <div key={idx} className="w-10 h-10 rounded-full bg-[#0F172A] flex items-center justify-center shadow-sm">
+                      <div
+                        key={idx}
+                        className="w-10 h-10 rounded-full bg-[#0F172A] flex items-center justify-center shadow-sm"
+                      >
                         <Coffee className="w-5 h-5 text-white" />
                       </div>
                     ))}
                     {/* Empty stamps */}
                     {Array.from({ length: remaining }).map((_, idx) => (
-                      <div key={idx} className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-dashed border-outline-variant">
+                      <div
+                        key={idx}
+                        className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center border border-dashed border-outline-variant"
+                      >
                         <Coffee className="w-5 h-5 text-outline-variant/60" />
                       </div>
                     ))}
                   </div>
-                  <span className="text-label-sm text-secondary font-bold shrink-0">{current} / {target} Visits</span>
+                  <span className="text-label-sm text-secondary font-bold shrink-0">
+                    {current} / {target} Visits
+                  </span>
                 </div>
 
                 {/* Bottom info badge */}
@@ -90,9 +92,17 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
                   <Info className="w-5 h-5 text-primary shrink-0" />
                   <p className="text-label-sm text-on-surface-variant font-medium">
                     {remaining > 0 ? (
-                      <>Only {remaining} {remaining === 1 ? 'visit' : 'visits'} left to unlock <span className="text-primary font-bold">{card.rewardText || 'Reward'}!</span></>
+                      <>
+                        Only {remaining} {remaining === 1 ? "visit" : "visits"}{" "}
+                        left to unlock{" "}
+                        <span className="text-primary font-bold">
+                          {card.rewardText || "Reward"}!
+                        </span>
+                      </>
                     ) : (
-                      <span className="text-emerald-600 font-bold">Reward Unlocked! Show code to cashier.</span>
+                      <span className="text-emerald-600 font-bold">
+                        Reward Unlocked! Show code to cashier.
+                      </span>
                     )}
                   </p>
                 </div>
@@ -102,7 +112,10 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
             // Points-based card rendering
             const currentPoints = card.points || 0;
             const targetPoints = card.targetPoints || 200;
-            const percentage = Math.min(100, (currentPoints / targetPoints) * 100);
+            const percentage = Math.min(
+              100,
+              (currentPoints / targetPoints) * 100,
+            );
 
             return (
               <div
@@ -113,21 +126,32 @@ export const CustomerWalletTab: React.FC<CustomerWalletTabProps> = ({
                 <div className="flex justify-between items-start mb-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center overflow-hidden border border-outline-variant shrink-0">
-                      <img className="w-full h-full object-cover" alt={card.shopName} src={card.logo} />
+                      <img
+                        className="w-full h-full object-cover"
+                        alt={card.shopName}
+                        src={card.logo}
+                      />
                     </div>
                     <div>
                       <h2 className="text-label-md font-bold text-primary group-hover:text-primary-fixed-dim transition-colors">
                         {card.shopName}
                       </h2>
-                      <p className="text-label-sm text-secondary uppercase tracking-wider mt-0.5">{card.category}</p>
+                      <p className="text-label-sm text-secondary uppercase tracking-wider mt-0.5">
+                        {card.category}
+                      </p>
                     </div>
                   </div>
-                  <span className="text-label-sm text-secondary font-bold">{currentPoints} / {targetPoints} Points</span>
+                  <span className="text-label-sm text-secondary font-bold">
+                    {currentPoints} / {targetPoints} Points
+                  </span>
                 </div>
 
                 {/* Progress bar line */}
                 <div className="w-full h-2 bg-surface-container rounded-full overflow-hidden border border-outline-variant/35">
-                  <div className="h-full bg-[#0F172A] rounded-full transition-all duration-500" style={{ width: `${percentage}%` }} />
+                  <div
+                    className="h-full bg-[#0F172A] rounded-full transition-all duration-500"
+                    style={{ width: `${percentage}%` }}
+                  />
                 </div>
               </div>
             );

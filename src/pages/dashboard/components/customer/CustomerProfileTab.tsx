@@ -1,45 +1,46 @@
-import React, { useState } from 'react';
-import { Award, QrCode, LogOut, User as UserIcon, Edit2, Check, X } from 'lucide-react';
-import { useAuth } from '../../../../context/AuthContext';
+import React, { useState } from "react";
+import {
+  Award,
+  QrCode,
+  LogOut,
+  User as UserIcon,
+  Edit2,
+  Check,
+  X,
+} from "lucide-react";
+import { useAuth } from "../../../../context/AuthContext";
+import type { CustomerProfileTabProps } from "../../../../types/customer.ts";
+import { AVAILABLE_AVATARS } from "../../../../data/customer/profileTab.ts";
 
-interface CustomerProfileTabProps {
-  user: any;
-  onLogout: () => void;
-}
-
-const AVAILABLE_AVATARS = [
-  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=150&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop',
-  'https://images.unsplash.com/photo-1544787219-7f47ccb76574?q=80&w=150&auto=format&fit=crop'
-];
-
-export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, onLogout }) => {
+export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({
+  user,
+  onLogout,
+}) => {
   const { updateUser } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
-  const [name, setName] = useState(user?.fullName || '');
-  const [email, setEmail] = useState(user?.email || '');
+  const [name, setName] = useState(user?.fullName || "");
+  const [email, setEmail] = useState(user?.email || "");
   const [selectedAvatar, setSelectedAvatar] = useState(
-    user?.avatarUrl || AVAILABLE_AVATARS[0]
+    user?.avatarUrl || AVAILABLE_AVATARS[0],
   );
 
   const handleSave = () => {
     if (!name.trim()) {
-      alert('Name cannot be empty.');
+      alert("Name cannot be empty.");
       return;
     }
     updateUser({
       ...user,
       fullName: name,
       email: email,
-      avatarUrl: selectedAvatar
+      avatarUrl: selectedAvatar,
     });
     setIsEditing(false);
   };
 
   const handleCancel = () => {
-    setName(user?.fullName || '');
-    setEmail(user?.email || '');
+    setName(user?.fullName || "");
+    setEmail(user?.email || "");
     setSelectedAvatar(user?.avatarUrl || AVAILABLE_AVATARS[0]);
     setIsEditing(false);
   };
@@ -52,9 +53,11 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
             <UserIcon className="w-6 h-6 text-primary" />
             My Profile
           </h2>
-          <p className="text-body-md text-secondary mt-0.5">Manage your digital member settings.</p>
+          <p className="text-body-md text-secondary mt-0.5">
+            Manage your digital member settings.
+          </p>
         </div>
-        
+
         <div className="flex gap-2">
           {!isEditing ? (
             <button
@@ -73,7 +76,7 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
               <X className="w-4 h-4" />
             </button>
           )}
-          
+
           <button
             onClick={onLogout}
             className="w-9 h-9 rounded-full bg-red-50 hover:bg-red-100 text-[#ba1a1a] flex items-center justify-center transition-colors shadow-sm"
@@ -100,10 +103,16 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
                     type="button"
                     onClick={() => setSelectedAvatar(avatar)}
                     className={`w-14 h-14 rounded-full overflow-hidden border-2 relative transition-all ${
-                      selectedAvatar === avatar ? 'border-black scale-105 shadow-md' : 'border-transparent opacity-60 hover:opacity-100'
+                      selectedAvatar === avatar
+                        ? "border-black scale-105 shadow-md"
+                        : "border-transparent opacity-60 hover:opacity-100"
                     }`}
                   >
-                    <img src={avatar} alt={`Avatar option ${idx + 1}`} className="w-full h-full object-cover" />
+                    <img
+                      src={avatar}
+                      alt={`Avatar option ${idx + 1}`}
+                      className="w-full h-full object-cover"
+                    />
                     {selectedAvatar === avatar && (
                       <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
                         <Check className="w-4 h-4 text-white stroke-[3px]" />
@@ -154,15 +163,23 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
         /* View Mode Card */
         <div className="bg-[#0f172a] text-white p-6 rounded-2xl relative overflow-hidden shadow-lg border border-outline-variant/30">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-8 -mt-8" />
-          
+
           <div className="flex justify-between mb-8">
             <div className="flex items-center gap-4">
               <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/20 shrink-0 relative">
-                <img src={selectedAvatar} alt="Profile" className="w-full h-full object-cover" />
+                <img
+                  src={selectedAvatar}
+                  alt="Profile"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div>
-                <h3 className="text-headline-md font-bold leading-tight">{user?.fullName || 'Jenil Savla'}</h3>
-                <p className="text-label-sm text-slate-400 font-bold uppercase tracking-wider">Digital Loyalty Member</p>
+                <h3 className="text-headline-md font-bold leading-tight">
+                  {user?.fullName || "Jenil Savla"}
+                </h3>
+                <p className="text-label-sm text-slate-400 font-bold uppercase tracking-wider">
+                  Digital Loyalty Member
+                </p>
               </div>
             </div>
             <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center shrink-0">
@@ -172,12 +189,18 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
 
           <div className="grid grid-cols-1 gap-4 border-t border-white/10 pt-4">
             <div>
-              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Registered Mobile</p>
-              <p className="text-body-md font-bold font-mono">{user?.phone || '+91 98765 43210'}</p>
+              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                Registered Mobile
+              </p>
+              <p className="text-body-md font-bold font-mono">
+                {user?.phone || "+91 98765 43210"}
+              </p>
             </div>
             {user?.email && (
               <div>
-                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Email Address</p>
+                <p className="text-[10px] uppercase tracking-wider text-slate-400 font-bold">
+                  Email Address
+                </p>
                 <p className="text-body-md font-bold">{user?.email}</p>
               </div>
             )}
@@ -188,16 +211,19 @@ export const CustomerProfileTab: React.FC<CustomerProfileTabProps> = ({ user, on
       {/* Personal Member QR Code */}
       {!isEditing && (
         <div className="bg-surface-container-lowest border border-outline-variant rounded-2xl p-6 text-center flex flex-col items-center shadow-sm">
-          <h3 className="text-label-md font-bold text-primary mb-2">My Member QR Code</h3>
+          <h3 className="text-label-md font-bold text-primary mb-2">
+            My Member QR Code
+          </h3>
           <p className="text-body-md text-secondary mb-6 leading-relaxed">
-            Let merchants scan this code to link your visit and add stamps directly.
+            Let merchants scan this code to link your visit and add stamps
+            directly.
           </p>
 
           <div className="p-4 border border-outline-variant bg-white rounded-2xl shadow-inner mb-2">
             <QrCode className="w-40 h-40 text-[#0F172A]" />
           </div>
           <span className="text-[10px] font-mono font-bold text-secondary uppercase tracking-wider mt-2">
-            MEMBER-ID: {user?.id?.slice(0, 8).toUpperCase() || 'TR-7K9P2'}
+            MEMBER-ID: {user?.id?.slice(0, 8).toUpperCase() || "TR-7K9P2"}
           </span>
         </div>
       )}
